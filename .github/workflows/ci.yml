@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -28,4 +30,11 @@ jobs:
         run: black --check .
 
       - name: Run Tests
-        run: pytest --cov=. --cov-fail-under=50
+        run: pytest --cov=. --cov-report=xml --cov-report=term-missing --cov-fail-under=50
+
+              - name: SonarQube Scan
+        uses: SonarSource/sonarqube-scan-action@v5
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+          
