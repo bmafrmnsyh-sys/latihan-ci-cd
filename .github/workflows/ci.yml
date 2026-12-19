@@ -1,6 +1,8 @@
 name: CI - Code Quality
 
 on:
+permissions:
+  contents: read
   push:
     branches: [main]
   pull_request:
